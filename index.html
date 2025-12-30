@@ -1,0 +1,1374 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>FFP-300K Project Page</title>
+  <link rel="stylesheet" href="./assets/style.css" />
+
+<style>
+  .demo-left{ text-align:left; margin:18px 0 10px; }
+</style>
+
+</head>
+
+<body>
+  <main class="page">
+    <header class="hero">
+      <h1 class="title">FFP-300K: Scaling First-Frame Propagation for Generalizable Video Editing</h1>
+      <div class="authors">
+        Xijie Huang<sup>1*</sup>,
+        Chengming Xu<sup>2*</sup>,
+        Donghao Luo<sup>2</sup>,
+        Xiaobin Hu<sup>2</sup>,
+        Peng Tang<sup>2</sup>,
+        Xu Peng<sup>2</sup>,
+        Jiangning Zhang<sup>2</sup>,
+        Chengjie Wang<sup>2</sup>,
+        Yanwei Fu<sup>1†</sup>
+      </div>
+
+      <div class="affiliations">
+        <div class="affil-line">
+          <span><sup>1</sup> Fudan University</span>
+          <span><sup>2</sup> Tencent Youtu Lab</span>
+        </div>
+
+        <div><sup>*</sup> Equal Contribution</div>
+        <div><sup>†</sup> Corresponding Author</div>
+      </div>
+      <div class="links">
+        <a class="pill dark" href="#" target="_blank" rel="noreferrer">
+          <span class="icon">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+              <path d="M6 2h9l5 5v15a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zm8 1.5V8h4.5L14 3.5z"/>
+            </svg>
+          </span>
+          <span>Paper</span>
+        </a>
+
+        <a class="pill dark" href="#" target="_blank" rel="noreferrer">
+          <span class="icon">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+              <path d="M12 .5C5.73.5.5 5.73.5 12c0 5.1 3.29 9.43 7.86 10.96.58.1.79-.25.79-.56v-2c-3.2.7-3.87-1.38-3.87-1.38-.52-1.32-1.27-1.67-1.27-1.67-1.04-.7.08-.69.08-.69 1.15.08 1.76 1.18 1.76 1.18 1.02 1.75 2.67 1.25 3.32.96.1-.74.4-1.25.73-1.54-2.55-.29-5.23-1.28-5.23-5.68 0-1.26.45-2.29 1.18-3.1-.12-.29-.51-1.45.11-3.03 0 0 .96-.31 3.14 1.18a10.9 10.9 0 0 1 5.72 0c2.18-1.49 3.14-1.18 3.14-1.18.62 1.58.23 2.74.11 3.03.74.81 1.18 1.84 1.18 3.1 0 4.41-2.69 5.38-5.25 5.67.41.35.78 1.04.78 2.1v3.12c0 .31.21.67.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.73 18.27.5 12 .5z"/>
+            </svg>
+          </span>
+          <span>Code <em>(Under Review)</em></span>
+        </a>
+
+        <a class="pill dark disabled" href="javascript:void(0)">
+          <span class="icon">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+              <path d="M12 2c-5.52 0-10 1.79-10 4v12c0 2.21 4.48 4 10 4s10-1.79 10-4V6c0-2.21-4.48-4-10-4zm0 2c4.42 0 8 .99 8 2s-3.58 2-8 2-8-.99-8-2 3.58-2 8-2zm0 14c-4.42 0-8-.99-8-2v-2c1.76 1.08 5.04 1.78 8 1.78s6.24-.7 8-1.78v2c0 1.01-3.58 2-8 2z"/>
+            </svg>
+          </span>
+          <span>Dataset <em>(Coming&nbsp;Soon)</em></span>
+        </a>
+      </div>
+    </header>
+
+    <section class="abstract-block" id="abstract">
+      <div class="abstract-inner">
+       <h2 class="abstract-title">Abstract</h2>
+       <p class="abstract-text">
+        We introduce FFP-300K, a large-scale dataset of 300K high-fidelity video pairs at 720p resolution and 81 frames, constructed via a scalable two-track pipeline that supports both FFP-based and instruction-based video editing. Building on this dataset, we propose a guidance-free FFP framework with Adaptive Spatio-Temporal RoPE (AST-RoPE) and an identity propagation self-distillation objective, which balances first-frame appearance preservation and source video motion consistency. Comprehensive experiments on the EditVerseBench benchmark demonstrate that our method significantly outperforming existing academic and commercial models by receiving about 0.2 PickScore and 0.3 VLM score improvement against these competitors.</p>
+       </div>  
+    </section>
+
+
+<section class="section">
+  <h2>FFP-300K Data Construction Demo</h2>
+<!-- Case 1：不要再写 instruction 了 -->
+  
+  <div id="demoRoot"></div>
+</section>
+
+
+<section class="section" id="comparisonSection">
+  <h2>Comparison in EditVerseBench</h2>
+
+  <h3>Landscape-oriented Video Editing</h3>
+  <div id="comparisonsLandscape"></div>
+
+  <div class="section-split"></div>
+
+  <h3>Portrait-oriented Video Editing</h3>
+  <div id="comparisonsPortrait"></div>
+  
+</section>
+    <footer class="footer">© <span id="year"></span> FFP-300K</footer>
+  </main>
+
+  <!-- ✅ 右下角工具 -->
+  <div class="floating-tools" id="floatingTools" aria-hidden="true">
+    <div class="controls">
+      <button id="pauseAllBtn" class="btn small">Pause all</button>
+      <button id="playAllBtn" class="btn small">Play all</button>
+    </div>
+    <div class="hint">
+      <div>• Please scroll right to view all baselines.</div>
+      <div>• Use “Pause all” to inspect frame-by-frame.</div>
+    </div>
+  </div>
+
+
+<style>
+/* --- Comparison (viva-like) --- */
+.comparison-block{margin:14px 0 22px 0; padding:12px; border-radius:16px; background:rgba(255,255,255,.03); border:1px solid rgba(255,255,255,.07);}
+.comparison-instruction{
+  font-size:14px; line-height:1.45;
+  padding:12px 14px; border-radius:14px;
+  background:rgba(0,0,0,.20);
+  border:1px solid rgba(255,255,255,.10);
+  box-shadow:0 2px 10px rgba(0,0,0,.18);
+}
+.scroll-window{
+  margin-top:10px;
+  overflow-x:auto; overflow-y:hidden;
+  -webkit-overflow-scrolling:touch;
+  border-radius:14px;
+  border:1px solid rgba(255,255,255,.06);
+  background:rgba(0,0,0,.20);
+}
+.scroll-window::-webkit-scrollbar{height:10px}
+.scroll-window::-webkit-scrollbar-thumb{background:rgba(255,255,255,.15);border-radius:20px}
+.scroll-window::-webkit-scrollbar-track{background:rgba(255,255,255,.05);border-radius:20px}
+.compare-grid{
+  display:flex;
+  gap:12px;
+  padding:12px;
+  min-width:max-content; /* enable horizontal scrolling */
+}
+.video-card{
+  width:260px; flex:0 0 auto;
+  border-radius:12px;
+  overflow:hidden;
+  background:rgba(0,0,0,.35);
+  border:1px solid rgba(255,255,255,.06);
+}
+.video-label{
+  padding:9px 10px;
+  font-size:12px;
+  color:rgba(255,255,255,.85);
+  border-bottom:1px solid rgba(255,255,255,.06);
+  white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+text-align:center;}
+
+.video-wrap{
+  width:100%;
+  aspect-ratio:16/9; /* default; will be updated by metadata */
+  background:#000;
+}
+.video-wrap video{
+  width:100%; height:100%;
+  display:block;
+  object-fit:contain; /* avoid cropping */
+  background:#000;
+}
+.video-error{
+  padding:10px;
+  font-size:12px;
+  color:rgba(255,255,255,.7);
+}
+.badge-ours{
+  display:inline-block;
+  margin-left:6px;
+  font-size:11px;
+  padding:2px 6px;
+  border-radius:999px;
+  background:rgba(80,160,255,.18);
+  border:1px solid rgba(80,160,255,.28);
+  color:rgba(220,235,255,.95);
+}
+.section-split{margin-top:18px}
+</style>
+
+<style>
+/* --- Global polish (pre-comparison too) --- */
+.section{
+  padding:22px 0;
+  border-bottom:1px solid rgba(255,255,255,.06);
+}
+.section h2{
+  margin:0 0 10px;
+  letter-spacing:.2px;
+}
+.section h3{
+  margin:18px 0 10px;
+}
+/* ===== FIX: Landscape 标题对齐视频 + 缩短间距 ===== */
+#comparisonSection > h3{
+  padding-left: 24px;   /* 让 Landscape/Portrait 标题右移对齐视频 */
+  margin-bottom: 6px;   /* 让标题离下面更近 */
+}
+
+#comparisonSection #comparisonsLandscape,
+#comparisonSection #comparisonsPortrait{
+  margin-top: 6px;      /* 拉近标题到第一块内容 */
+}
+
+#comparisonSection #comparisonsLandscape > .comparison-block:first-child,
+#comparisonSection #comparisonsPortrait  > .comparison-block:first-child{
+  margin-top: 6px;      /* 防止第一块自己再往下顶 */
+}
+
+.section p, .section li{
+  line-height:1.65;
+}
+
+/* --- Instruction bar (centered gray) --- */
+.comparison-instruction{
+  text-align:center;
+  background:rgba(255,255,255,.06);
+  border:1px solid rgba(255,255,255,.10);
+  box-shadow:none;
+}
+.comparison-instruction .inst-prefix{
+  opacity:.85;
+  font-weight:600;
+  margin-right:6px;
+}
+.comparison-instruction .inst-text{
+  opacity:.95;
+}
+
+.section > h2{
+  font-size: 40px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+</style>
+
+
+<script id="comparisonsData" type="application/json">
+{
+  "sections": [
+    {
+      "title": "",
+      "cases": [
+        {
+          "instruction": "Replace the woman's dress with a detailed superhero costume.",
+          "source": "./assets/videos/source/3_source.mp4",
+          "ours": "./assets/videos/3/3_ours.mp4",
+          "baselines": [
+            {
+              "name": "Runway Aleph",
+              "video": "./assets/videos/3/3_runway.mp4"
+            },
+            {
+              "name": "Editverse",
+              "video": "./assets/videos/3/3_editverse.mp4"
+            },
+            {
+              "name": "Lucy-Edit-Dev",
+              "video": "./assets/videos/3/3_lucy.mp4"
+            },
+            {
+              "name": "Señorita-2M",
+              "video": "./assets/videos/3/3_senorita.mp4"
+            },
+            {
+              "name": "STDF",
+              "video": "./assets/videos/3/3_stdf.mp4"
+            },
+            {
+              "name": "TokenFlow",
+              "video": "./assets/videos/3/3_tokenflow.mp4"
+            },
+            {
+              "name": "InsV2V",
+              "video": "./assets/videos/3/3_insv2v.mp4"
+            }
+          ]
+        },
+        {
+          "instruction": "Transform the video into a whimsical stop-motion claymation.",
+          "source": "./assets/videos/source/4_source.mp4",
+          "ours": "./assets/videos/4/4_ours.mp4",
+          "baselines": [
+            {
+              "name": "Runway Aleph",
+              "video": "./assets/videos/4/4_runway.mp4"
+            },
+            {
+              "name": "Editverse",
+              "video": "./assets/videos/4/4_editverse.mp4"
+            },
+            {
+              "name": "Lucy-Edit-Dev",
+              "video": "./assets/videos/4/4_lucy.mp4"
+            },
+            {
+              "name": "Señorita-2M",
+              "video": "./assets/videos/4/4_senorita.mp4"
+            },
+            {
+              "name": "STDF",
+              "video": "./assets/videos/4/4_stdf.mp4"
+            },
+            {
+              "name": "TokenFlow",
+              "video": "./assets/videos/4/4_tokenflow.mp4"
+            },
+            {
+              "name": "InsV2V",
+              "video": "./assets/videos/4/4_insv2v.mp4"
+            }
+          ]
+        },
+        {
+          "instruction": "Transform the entire visual style of the video using a hand-drawn watercolor animation effect, replace all realistic textures with flowing brush strokes, soft blending, and organic edge bleeding.",
+          "source": "./assets/videos/source/1_source.mp4",
+          "ours": "./assets/videos/1/1_ours.mp4",
+          "baselines": [
+            {
+              "name": "Runway Aleph",
+              "video": "./assets/videos/1/1_runway.mp4"
+            },
+            {
+              "name": "Editverse",
+              "video": "./assets/videos/1/1_editverse.mp4"
+            },
+            {
+              "name": "Lucy-Edit-Dev",
+              "video": "./assets/videos/1/1_lucy.mp4"
+            },
+            {
+              "name": "Señorita-2M",
+              "video": "./assets/videos/1/1_senorita.mp4"
+            },
+            {
+              "name": "STDF",
+              "video": "./assets/videos/1/1_stdf.mp4"
+            },
+            {
+              "name": "TokenFlow",
+              "video": "./assets/videos/1/1_tokenflow.mp4"
+            },
+            {
+              "name": "InsV2V",
+              "video": "./assets/videos/1/1_insv2v.mp4"
+            }
+          ]
+        },
+        {
+          "instruction": "Insert a small sea star on the sand. ",
+          "source": "./assets/videos/source/6_source.mp4",
+          "ours": "./assets/videos/6/6_ours.mp4",
+          "baselines": [
+            {
+              "name": "Runway Aleph",
+              "video": "./assets/videos/6/6_runway.mp4"
+            },
+            {
+              "name": "Editverse",
+              "video": "./assets/videos/6/6_editverse.mp4"
+            },
+            {
+              "name": "Lucy-Edit-Dev",
+              "video": "./assets/videos/6/6_lucy.mp4"
+            },
+            {
+              "name": "Señorita-2M",
+              "video": "./assets/videos/6/6_senorita.mp4"
+            },
+            {
+              "name": "STDF",
+              "video": "./assets/videos/6/6_stdf.mp4"
+            },
+            {
+              "name": "TokenFlow",
+              "video": "./assets/videos/6/6_tokenflow.mp4"
+            },
+            {
+              "name": "InsV2V",
+              "video": "./assets/videos/6/6_insv2v.mp4"
+            }
+          ]
+        },
+        {
+          "instruction": "Transform the video into a hand-drawn animation style, replace the realistic elements with soft, pastel colors, gentle sketch lines, watercolor-style textures, and animated background details that move subtly to create a magical, dreamy atmosphere throughout the video. ",
+          "source": "./assets/videos/source/2_source.mp4",
+          "ours": "./assets/videos/2/2_ours.mp4",
+          "baselines": [
+            {
+              "name": "Runway Aleph",
+              "video": "./assets/videos/2/2_runway.mp4"
+            },
+            {
+              "name": "Editverse",
+              "video": "./assets/videos/2/2_editverse.mp4"
+            },
+            {
+              "name": "Lucy-Edit-Dev",
+              "video": "./assets/videos/2/2_lucy.mp4"
+            },
+            {
+              "name": "Señorita-2M",
+              "video": "./assets/videos/2/2_senorita.mp4"
+            },
+            {
+              "name": "STDF",
+              "video": "./assets/videos/2/2_stdf.mp4"
+            },
+            {
+              "name": "TokenFlow",
+              "video": "./assets/videos/2/2_tokenflow.mp4"
+            },
+            {
+              "name": "InsV2V",
+              "video": "./assets/videos/2/2_insv2v.mp4"
+            }
+          ]
+        },
+        {
+          "instruction": "Remove the black car from the video.",
+          "source": "./assets/videos/source/10_source.mp4",
+          "ours": "./assets/videos/10/10_ours.mp4",
+          "baselines": [
+            {
+              "name": "Runway Aleph",
+              "video": "./assets/videos/10/10_runway.mp4"
+            },
+            {
+              "name": "Editverse",
+              "video": "./assets/videos/10/10_editverse.mp4"
+            },
+            {
+              "name": "Lucy-Edit-Dev",
+              "video": "./assets/videos/10/10_lucy.mp4"
+            },
+            {
+              "name": "Señorita-2M",
+              "video": "./assets/videos/10/10_senorita.mp4"
+            },
+            {
+              "name": "STDF",
+              "video": "./assets/videos/10/10_stdf.mp4"
+            },
+            {
+              "name": "TokenFlow",
+              "video": "./assets/videos/10/10_tokenflow.mp4"
+            },
+            {
+              "name": "InsV2V",
+              "video": "./assets/videos/10/10_insv2v.mp4"
+            }
+          ]
+        },
+        {
+          "instruction": "Transform the thing made by wood to silver.",
+          "source": "./assets/videos/source/8_source.mp4",
+          "ours": "./assets/videos/8/8_ours.mp4",
+          "baselines": [
+            {
+              "name": "Runway Aleph",
+              "video": "./assets/videos/8/8_runway.mp4"
+            },
+            {
+              "name": "Editverse",
+              "video": "./assets/videos/8/8_editverse.mp4"
+            },
+            {
+              "name": "Lucy-Edit-Dev",
+              "video": "./assets/videos/8/8_lucy.mp4"
+            },
+            {
+              "name": "Señorita-2M",
+              "video": "./assets/videos/8/8_senorita.mp4"
+            },
+            {
+              "name": "STDF",
+              "video": "./assets/videos/8/8_stdf.mp4"
+            },
+            {
+              "name": "TokenFlow",
+              "video": "./assets/videos/8/8_tokenflow.mp4"
+            },
+            {
+              "name": "InsV2V",
+              "video": "./assets/videos/8/8_insv2v.mp4"
+            }
+          ]
+        },
+        {
+          "instruction": "Remove the bee and change the whole flower's five petals to red.",
+          "source": "./assets/videos/source/9_source.mp4",
+          "ours": "./assets/videos/9/9_ours.mp4",
+          "baselines": [
+            {
+              "name": "Runway Aleph",
+              "video": "./assets/videos/9/9_runway.mp4"
+            },
+            {
+              "name": "Editverse",
+              "video": "./assets/videos/9/9_editverse.mp4"
+            },
+            {
+              "name": "Lucy-Edit-Dev",
+              "video": "./assets/videos/9/9_lucy.mp4"
+            },
+            {
+              "name": "Señorita-2M",
+              "video": "./assets/videos/9/9_senorita.mp4"
+            },
+            {
+              "name": "STDF",
+              "video": "./assets/videos/9/9_stdf.mp4"
+            },
+            {
+              "name": "TokenFlow",
+              "video": "./assets/videos/9/9_tokenflow.mp4"
+            },
+            {
+              "name": "InsV2V",
+              "video": "./assets/videos/9/9_insv2v.mp4"
+            }
+          ]
+        },
+        {
+          "instruction": "Transport the scene by changing the background to a serene beach at sunrise, complete with gentle ocean waves, golden sand, and palm trees swaying lightly in the breeze, infusing the video with a warm, tranquil glow that interacts softly with the subject.",
+          "source": "./assets/videos/source/80_source.mp4",
+          "ours": "./assets/videos/80/80_ours.mp4",
+          "baselines": [
+            {
+              "name": "Runway Aleph",
+              "video": "./assets/videos/80/80_runway.mp4"
+            },
+            {
+              "name": "Editverse",
+              "video": "./assets/videos/80/80_editverse.mp4"
+            },
+            {
+              "name": "Lucy-Edit-Dev",
+              "video": "./assets/videos/80/80_lucy.mp4"
+            },
+            {
+              "name": "Señorita-2M",
+              "video": "./assets/videos/80/80_senorita.mp4"
+            },
+            {
+              "name": "STDF",
+              "video": "./assets/videos/80/80_stdf.mp4"
+            },
+            {
+              "name": "TokenFlow",
+              "video": "./assets/videos/80/80_tokenflow.mp4"
+            },
+            {
+              "name": "InsV2V",
+              "video": "./assets/videos/80/80_insv2v.mp4"
+            }
+          ]
+        },
+        {
+          "instruction": "Introduce a gentle snowfall, turning the scene into a winter wonderland.",
+          "source": "./assets/videos/source/134_source.mp4",
+          "ours": "./assets/videos/134/134_ours.mp4",
+          "baselines": [
+            {
+              "name": "Runway Aleph",
+              "video": "./assets/videos/134/134_runway.mp4"
+            },
+            {
+              "name": "Editverse",
+              "video": "./assets/videos/134/134_editverse.mp4"
+            },
+            {
+              "name": "Lucy-Edit-Dev",
+              "video": "./assets/videos/134/134_lucy.mp4"
+            },
+            {
+              "name": "Señorita-2M",
+              "video": "./assets/videos/134/134_senorita.mp4"
+            },
+            {
+              "name": "STDF",
+              "video": "./assets/videos/134/134_stdf.mp4"
+            },
+            {
+              "name": "TokenFlow",
+              "video": "./assets/videos/134/134_tokenflow.mp4"
+            },
+            {
+              "name": "InsV2V",
+              "video": "./assets/videos/134/134_insv2v.mp4"
+            }
+          ]
+        },
+        {
+          "instruction": "Add a small golden crown with delicate jewels on top of the girl's head, ensuring it is centered, slightly tilted in a natural way, detailed with ornate patterns, and seamlessly blended with her hairstyle so it looks realistic.",
+          "source": "./assets/videos/source/0_source.mp4",
+          "ours": "./assets/videos/0/0_ours.mp4",
+          "baselines": [
+            {
+              "name": "Runway Aleph",
+              "video": "./assets/videos/0/0_runway.mp4"
+            },
+            {
+              "name": "Editverse",
+              "video": "./assets/videos/0/0_editverse.mp4"
+            },
+            {
+              "name": "Lucy-Edit-Dev",
+              "video": "./assets/videos/0/0_lucy.mp4"
+            },
+            {
+              "name": "Señorita-2M",
+              "video": "./assets/videos/0/0_senorita.mp4"
+            },
+            {
+              "name": "STDF",
+              "video": "./assets/videos/0/0_stdf.mp4"
+            },
+            {
+              "name": "TokenFlow",
+              "video": "./assets/videos/0/0_tokenflow.mp4"
+            },
+            {
+              "name": "InsV2V",
+              "video": "./assets/videos/0/0_insv2v.mp4"
+            }
+          ]
+        },
+        {
+          "instruction": "Change the turtle's shell material to crystal, reflecting light beautifully.",
+          "source": "./assets/videos/source/100_source.mp4",
+          "ours": "./assets/videos/100/100_ours.mp4",
+          "baselines": [
+            {
+              "name": "Runway Aleph",
+              "video": "./assets/videos/100/100_runway.mp4"
+            },
+            {
+              "name": "Editverse",
+              "video": "./assets/videos/100/100_editverse.mp4"
+            },
+            {
+              "name": "Lucy-Edit-Dev",
+              "video": "./assets/videos/100/100_lucy.mp4"
+            },
+            {
+              "name": "Señorita-2M",
+              "video": "./assets/videos/100/100_senorita.mp4"
+            },
+            {
+              "name": "STDF",
+              "video": "./assets/videos/100/100_stdf.mp4"
+            },
+            {
+              "name": "TokenFlow",
+              "video": "./assets/videos/100/100_tokenflow.mp4"
+            },
+            {
+              "name": "InsV2V",
+              "video": "./assets/videos/100/100_insv2v.mp4"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Portrait-oriented Video Editing",
+      "cases": [
+        {
+          "instruction": "Convert the video to a stop-motion animation style using paper cut-out characters and environments: segment the footage so each frame looks as if it's made from hand-cut colored paper pieces, create slight jumpy motions to emulate stop-motion, add shadow effects behind each paper element, and use layered sound design for a whimsical, tactile feel.",
+          "source": "./assets/videos/source/vert3_source.mp4",
+          "ours": "./assets/videos/vert3/vert3_ours.mp4",
+          "baselines": [
+            {
+              "name": "Runway Aleph",
+              "video": "./assets/videos/vert3/vert3_runway.mp4"
+            },
+            {
+              "name": "EditVerse",
+              "video": "./assets/videos/vert3/vert3_editverse.mp4"
+            },
+            {
+              "name": "Lucy-Edit-Dev",
+              "video": "./assets/videos/vert3/vert3_lucy.mp4"
+            },
+            {
+              "name": "Señorita-2M",
+              "video": "./assets/videos/vert3/vert3_senorita.mp4"
+            },
+            {
+              "name": "STDF",
+              "video": "./assets/videos/vert3/vert3_stdf.mp4"
+            },
+            {
+              "name": "TokenFlow",
+              "video": "./assets/videos/vert3/vert3_tokenflow.mp4"
+            },
+            {
+              "name": "InsV2V",
+              "video": "./assets/videos/vert3/vert3_insv2v.mp4"
+            }
+          ]
+        },
+        {
+          "instruction": "Remove the black and white dog in the foreground.",
+          "source": "./assets/videos/source/vert1_source.mp4",
+          "ours": "./assets/videos/vert1/vert1_ours.mp4",
+          "baselines": [
+            {
+              "name": "Runway Aleph",
+              "video": "./assets/videos/vert1/vert1_runway.mp4"
+            },
+            {
+              "name": "EditVerse",
+              "video": "./assets/videos/vert1/vert1_editverse.mp4"
+            },
+            {
+              "name": "Lucy-Edit-Dev",
+              "video": "./assets/videos/vert1/vert1_lucy.mp4"
+            },
+            {
+              "name": "Señorita-2M",
+              "video": "./assets/videos/vert1/ver1_senorita.mp4"
+            },
+            {
+              "name": "STDF",
+              "video": "./assets/videos/vert1/vert1_stdf.mp4"
+            },
+            {
+              "name": "TokenFlow",
+              "video": "./assets/videos/vert1/vert1_tokenflow.mp4"
+            },
+            {
+              "name": "InsV2V",
+              "video": "./assets/videos/vert1/vert1_insv2v.mp4"
+            }
+          ]
+        },
+        {
+          "instruction": "Change the thing the woman sits on to a wooden one.",
+          "source": "./assets/videos/source/vert2_source.mp4",
+          "ours": "./assets/videos/vert2/vert2_ours.mp4",
+          "baselines": [
+            {
+              "name": "Runway Aleph",
+              "video": "./assets/videos/vert2/vert2_runway.mp4"
+            },
+            {
+              "name": "EditVerse",
+              "video": "./assets/videos/vert2/vert2_editverse.mp4"
+            },
+            {
+              "name": "Lucy-Edit-Dev",
+              "video": "./assets/videos/vert2/vert2_lucy.mp4"
+            },
+            {
+              "name": "Señorita-2M",
+              "video": "./assets/videos/vert2/vert2_senorita.mp4"
+            },
+            {
+              "name": "STDF",
+              "video": "./assets/videos/vert2/vert2_stdf.mp4"
+            },
+            {
+              "name": "TokenFlow",
+              "video": "./assets/videos/vert2/vert2_tokenflow.mp4"
+            },
+            {
+              "name": "InsV2V",
+              "video": "./assets/videos/vert2/vert2_insv2v.mp4"
+            }
+          ]
+        },
+        {
+          "instruction": "Change the trees to cloud.",
+          "source": "./assets/videos/source/vert27_source.mp4",
+          "ours": "./assets/videos/vert27/vert27_ours.mp4",
+          "baselines": [
+            {
+              "name": "Runway Aleph",
+              "video": "./assets/videos/vert27/vert27_runway.mp4"
+            },
+            {
+              "name": "EditVerse",
+              "video": "./assets/videos/vert27/vert27_editverse.mp4"
+            },
+            {
+              "name": "Lucy-Edit-Dev",
+              "video": "./assets/videos/vert27/vert27_lucy.mp4"
+            },
+            {
+              "name": "Señorita-2M",
+              "video": "./assets/videos/vert27/vert27_senorita.mp4"
+            },
+            {
+              "name": "STDF",
+              "video": "./assets/videos/vert27/vert27_editverse.mp4"
+            },
+            {
+              "name": "TokenFlow",
+              "video": "./assets/videos/vert27/vert27_tokenflow.mp4"
+            },
+            {
+              "name": "InsV2V",
+              "video": "./assets/videos/vert27/vert27_insv2v.mp4"
+            }
+          ]
+        },
+        {
+          "instruction": "Convert the video to a hand-drawn watercolor animation using frame-by-frame stylization.",
+          "source": "./assets/videos/source/vert36_source.mp4",
+          "ours": "./assets/videos/vert36/vert36_ours.mp4",
+          "baselines": [
+            {
+              "name": "Runway Aleph",
+              "video": "./assets/videos/vert36/vert36_runway.mp4"
+            },
+            {
+              "name": "EditVerse",
+              "video": "./assets/videos/vert36/vert36_editverse.mp4"
+            },
+            {
+              "name": "Lucy-Edit-Dev",
+              "video": "./assets/videos/vert36/vert36_lucy.mp4"
+            },
+            {
+              "name": "Señorita-2M",
+              "video": "./assets/videos/vert36/vert36_senorita.mp4"
+            },
+            {
+              "name": "STDF",
+              "video": "./assets/videos/vert36/vert36_stdf.mp4"
+            },
+            {
+              "name": "TokenFlow",
+              "video": "./assets/videos/vert36/vert36_tokenflow.mp4"
+            },
+            {
+              "name": "InsV2V",
+              "video": "./assets/videos/vert36/vert36_insv2v.mp4"
+            }
+          ]
+        },
+        {
+          "instruction": "Replace the kitten's eyes with sparkling gemstones.",
+          "source": "./assets/videos/source/vert108_source.mp4",
+          "ours": "./assets/videos/vert108/vert108_ours.mp4",
+          "baselines": [
+            {
+              "name": "Runway Aleph",
+              "video": "./assets/videos/vert108/vert108_runway.mp4"
+            },
+            {
+              "name": "EditVerse",
+              "video": "./assets/videos/vert108/vert108_editverse.mp4"
+            },
+            {
+              "name": "Lucy-Edit-Dev",
+              "video": "./assets/videos/vert108/vert108_lucy.mp4"
+            },
+            {
+              "name": "Señorita-2M",
+              "video": "./assets/videos/vert108/vert108_senorita.mp4"
+            },
+            {
+              "name": "STDF",
+              "video": "./assets/videos/vert108/vert108_stdf.mp4"
+            },
+            {
+              "name": "TokenFlow",
+              "video": "./assets/videos/vert108/vert108_tokenflow.mp4"
+            },
+            {
+              "name": "InsV2V",
+              "video": "./assets/videos/vert108/vert108_insv2v.mp4"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
+</script>
+
+<script id="demoData" type="application/json">
+{
+  "groups": [
+    {
+      "title": "Local Editing",
+      "blocks": [
+        {
+          "cols": [
+            {
+              "label": "Source Video",
+              "video": "./assets/videos/FFP-300K/swap_remove/source1.mp4"
+            },
+            {
+              "label": "Task: Removal",
+              "video": "./assets/videos/FFP-300K/swap_remove/remove1.mp4"
+            },
+            {
+              "label": "Task: Swap",
+              "video": "./assets/videos/FFP-300K/swap_remove/change1.mp4"
+            }
+          ]
+        },
+        {
+          "cols": [
+            {
+              "label": "Source Video",
+              "video": "./assets/videos/FFP-300K/swap_remove/source2.mp4"
+            },
+            {
+              "label": "Task: Removal",
+              "video": "./assets/videos/FFP-300K/swap_remove/remove2.mp4"
+            },
+            {
+              "label": "Task: Swap",
+              "video": "./assets/videos/FFP-300K/swap_remove/change2.mp4"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Global Stylization",
+      "blocks": [
+        {
+          "cols": [
+            {
+              "label": "Source Video",
+              "video": "./assets/videos/FFP-300K/style/source_sty.mp4"
+            },
+            {
+              "label": "Stylization 1",
+              "video": "./assets/videos/FFP-300K/style/sty_1.mp4"
+            },
+            {
+              "label": "Stylization 2",
+              "video": "./assets/videos/FFP-300K/style/sty_2.mp4"
+            }
+          ]
+        },
+        {
+          "cols": [
+            {
+              "label": "Source Video",
+              "video": "./assets/videos/FFP-300K/style/source_sty2.mp4"
+            },
+            {
+              "label": "Stylization 1",
+              "video": "./assets/videos/FFP-300K/style/sty2_1.mp4"
+            },
+            {
+              "label": "Stylization 2",
+              "video": "./assets/videos/FFP-300K/style/sty2_2.mp4"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "Visual Try-on",
+      "blocks": [
+        {
+          "cols": [
+            {
+              "label": "",
+              "video": "./assets/videos/tryon/t1.mp4"
+            },
+            {
+              "label": "",
+              "video": "./assets/videos/tryon/t2.mp4"
+            },
+            {
+              "label": "",
+              "video": "./assets/videos/tryon/t3.mp4"
+            }
+          ]
+        },
+        {
+          "cols": [
+            {
+              "label": "",
+              "video": "./assets/videos/tryon/t4.mp4"
+            },
+            {
+              "label": "",
+              "video": "./assets/videos/tryon/t5.mp4"
+            },
+            {
+              "label": "",
+              "video": "./assets/videos/tryon/t6.mp4"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "In-hand Product Replacement",
+      "blocks": [
+        {
+          "cols": [
+            {
+              "label": "",
+              "video": "./assets/videos/product/p1.mp4"
+            },
+            {
+              "label": "",
+              "video": "./assets/videos/product/p2.mp4"
+            },
+            {
+              "label": "",
+              "video": "./assets/videos/product/p3.mp4"
+            }
+          ]
+        },
+        {
+          "cols": [
+            {
+              "label": "",
+              "video": "./assets/videos/product/p4.mp4"
+            },
+            {
+              "label": "",
+              "video": "./assets/videos/product/p5.mp4"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
+</script>
+
+
+<script>
+(function(){
+  // ---------- helpers ----------
+  function qs(id){ return document.getElementById(id); }
+
+function centerIfNotOverflow(scrollEl, gridEl){
+  if(!scrollEl || !gridEl) return;
+  requestAnimationFrame(() => {
+    const overflow = gridEl.scrollWidth > scrollEl.clientWidth + 2;
+    scrollEl.classList.toggle("centered", !overflow);
+  });
+}
+
+  function showTopError(msg){
+    const tools = qs("floatingTools");
+    if(tools) tools.setAttribute("aria-hidden", "false");
+    console.error(msg);
+  }
+
+  function readEmbeddedJSON(){
+    const el = qs("comparisonsData");
+    if(!el) throw new Error("Missing embedded comparisons JSON (#comparisonsData).");
+    return JSON.parse(el.textContent);
+  }
+
+  function readDemoJSON(){
+    const el = qs("demoData");
+    if(!el) return null;
+    return JSON.parse(el.textContent);
+  }
+
+  function createVideoCard(label, src, isOurs, lockRatioToSource, role){
+    const card = document.createElement("div");
+    card.className = "video-card";
+    if(role) card.classList.add(role);
+
+    const head = document.createElement("div");
+    head.className = "video-label";
+    if(isOurs){
+      head.textContent = "";
+    } else {
+      head.textContent = label;
+    }
+
+    if(isOurs){
+      const b = document.createElement("span");
+      b.className = "badge-ours";
+      b.textContent = "Ours";
+      head.appendChild(b);
+    }
+
+    const wrap = document.createElement("div");
+    wrap.className = "video-wrap";
+
+    const v = document.createElement("video");
+    v.src = src;
+    v.muted = true;
+    v.loop = true;
+    v.playsInline = true;
+    v.preload = "metadata";
+    v.controls = true;
+
+    v.addEventListener("loadedmetadata", () => {
+      if(lockRatioToSource) return; // landscape: ratio is locked to Source
+      const w = v.videoWidth || 16;
+      const h = v.videoHeight || 9;
+      wrap.style.aspectRatio = w + "/" + h;
+    });
+
+    v.addEventListener("error", () => {
+      wrap.innerHTML = "";
+      const err = document.createElement("div");
+      err.className = "video-error";
+      err.innerHTML = "Video failed to load:<br><code style='opacity:.8'>" + src + "</code>";
+      wrap.appendChild(err);
+    });
+
+    wrap.appendChild(v);
+    card.appendChild(head);
+    card.appendChild(wrap);
+    return card;
+  }
+
+  function buildBlock(caseItem, lockRatioToSource){
+    const block = document.createElement("div");
+    block.className = "comparison-block";
+
+    const inst = document.createElement("div");
+inst.className = "comparison-instruction";
+
+const prefix = document.createElement("span");
+prefix.className = "inst-prefix";
+prefix.textContent = "Instruction:";
+
+const txt = document.createElement("span");
+txt.className = "inst-text";
+txt.textContent = (caseItem.instruction || "");
+
+const toggle = document.createElement("span");
+toggle.className = "inst-toggle";
+toggle.textContent = "Show more";
+
+inst.appendChild(prefix);
+inst.appendChild(txt);
+inst.appendChild(toggle);
+block.appendChild(inst);
+
+// Collapse long instructions (2 lines). Click to expand/collapse.
+// We measure after it is in DOM (next frame).
+requestAnimationFrame(() => {
+  const raw = (caseItem.instruction || "").trim();
+  if(!raw){
+    inst.classList.remove("collapsed","collapsible","expanded");
+    return;
+  }
+  // Collapse if it exceeds ONE line (visual overflow with 1-line clamp)
+  inst.classList.add("collapsed");
+  const isOverflowing = txt.scrollHeight > txt.clientHeight + 2;
+  if(isOverflowing){
+    inst.classList.add("collapsible");
+    toggle.textContent = "Show more";
+  }else{
+    inst.classList.remove("collapsed");
+  }
+});
+inst.addEventListener("click", () => {
+  if(!inst.classList.contains("collapsible")) return;
+  const expanded = inst.classList.toggle("expanded");
+  inst.classList.toggle("collapsed", !expanded);
+  toggle.textContent = expanded ? "Show less" : "Show more";
+});
+const scroll = document.createElement("div");
+    scroll.className = "scroll-window";
+
+    const grid = document.createElement("div");
+    grid.className = "compare-grid";
+
+    // Order: Source -> Ours -> Baselines...
+    if(caseItem.source) grid.appendChild(createVideoCard("Source", caseItem.source, false, lockRatioToSource, "role-source"));
+    if(caseItem.ours)   grid.appendChild(createVideoCard("Ours", caseItem.ours, true, lockRatioToSource, "role-ours"));
+
+    const baselines = Array.isArray(caseItem.baselines) ? caseItem.baselines : [];
+    baselines.forEach(b => {
+      if(!b || !b.video) return;
+      const name = b.name || "Baseline";
+      grid.appendChild(createVideoCard(name, b.video, false, lockRatioToSource, "role-baseline"));
+    });
+
+    scroll.appendChild(grid);
+    block.appendChild(scroll);
+
+    
+      centerIfNotOverflow(scroll, grid);
+centerIfNotOverflow(scroll, grid);
+    // ✅ Only for landscape: lock all video containers in this case to Source aspect ratio
+    if(lockRatioToSource){
+      const wraps = Array.from(grid.querySelectorAll(".video-wrap"));
+      const firstCardVideo = grid.querySelector(".video-card video"); // Source should be first
+      const setAll = (ratio) => wraps.forEach(w => { w.style.aspectRatio = ratio; });
+      // default fallback
+      setAll("16/9");
+
+      if(firstCardVideo){
+        firstCardVideo.addEventListener("loadedmetadata", () => {
+          const w = firstCardVideo.videoWidth || 16;
+          const h = firstCardVideo.videoHeight || 9;
+          setAll(`${w}/${h}`);
+        });
+      }
+    }
+
+    return block;
+  }
+
+
+
+
+function renderDemo(){
+  const root = qs("demoRoot");
+  const data = readDemoJSON();
+  if(!root || !data) return;
+
+  // Support multiple schemas:
+  // A) { groups: [{title, blocks:[{cols:[{label,video}, ...]} , ...]}] }
+  // B) { groups: [{title, videos:[{label,video}, ...]}] }
+  // C) { demo_cases: [{title, cols:[{label,video}, ...]}] }
+  const groups =
+    Array.isArray(data.groups) ? data.groups :
+    (Array.isArray(data.demo_cases) ? data.demo_cases.map(d => ({ title: d.title, blocks: [{ cols: d.cols }] })) : null);
+
+  if(!groups) return;
+
+  root.innerHTML = "";
+
+  
+groups.forEach((g, idx) => {
+  const t = (g.title || "").toLowerCase();
+
+  // Add a centered super-title before the "Visual Try-on" + "In-hand Product Replacement" part
+  if(t === "visual try-on"){
+    const sup = document.createElement("div");
+    sup.className = "demo-super-title";
+    sup.textContent = "Virtual try-on and In-hand Product Replacement";
+    root.appendChild(sup);
+  }
+
+  const block = document.createElement("div");
+
+    block.className = "demo-block";
+
+    const title = document.createElement("div");
+    title.className = "demo-group-title";
+    title.style.cssText = "font-size:22px;font-weight:600;letter-spacing:-0.01em;margin:18px 0 10px;";
+
+    title.textContent = (g.title || ("Demo " + (idx+1)));
+    block.appendChild(title);
+
+    const blocks = Array.isArray(g.blocks) ? g.blocks :
+                   (Array.isArray(g.videos) ? [{ cols: g.videos }] : []);
+
+    blocks.forEach((b) => {
+      const row = document.createElement("div");
+      row.className = "demo-row";
+
+      const cols = Array.isArray(b.cols) ? b.cols : [];
+      cols.forEach((it) => {
+        const card = document.createElement("div");
+        card.className = "demo-video";
+
+        if(it.label && String(it.label).trim()){
+          const lab = document.createElement("div");
+          lab.className = "demo-label";
+          lab.textContent = it.label;
+          card.appendChild(lab);
+        }
+
+        const v = document.createElement("video");
+        v.src = it.video || "";
+        v.controls = true;
+        v.playsInline = true;
+        v.preload = "metadata";
+        v.muted = true;
+
+        card.appendChild(v);
+        row.appendChild(card);
+      });
+
+      block.appendChild(row);
+    });
+
+    root.appendChild(block);
+  });
+}
+  function render(){
+    let data;
+    try{
+      data = readEmbeddedJSON();
+    }catch(e){
+      showTopError(e.message);
+      return;
+    }
+
+    const sections = Array.isArray(data.sections) ? data.sections : [];
+    const landscapeRoot = qs("comparisonsLandscape");
+    const portraitRoot = qs("comparisonsPortrait");
+    if(!landscapeRoot || !portraitRoot){
+      showTopError("Missing comparison roots (#comparisonsLandscape / #comparisonsPortrait).");
+      return;
+    }
+
+    landscapeRoot.innerHTML = "";
+    portraitRoot.innerHTML = "";
+
+
+    renderDemo();
+    // Heuristic: first section with empty title or title containing "Landscape" -> landscape
+    // second containing "Portrait" -> portrait
+    sections.forEach(sec => {
+      const title = (sec && sec.title ? String(sec.title) : "").trim();
+      const cases = (sec && Array.isArray(sec.cases)) ? sec.cases : [];
+
+      const target = /portrait/i.test(title) ? portraitRoot : landscapeRoot;
+      cases.forEach(c => {
+        const isPortrait = /portrait/i.test(title);
+        target.appendChild(buildBlock(c, !isPortrait));
+      });
+});
+
+    // Lazy play/pause to avoid many videos freezing the tab
+    const videos = Array.from(document.querySelectorAll(".video-wrap video"));
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        const v = e.target;
+        if(e.isIntersecting){
+          v.play().catch(()=>{});
+        }else{
+          v.pause();
+        }
+      });
+    }, { threshold: 0.2 });
+
+    videos.forEach(v => io.observe(v));
+
+    // Floating tools enable
+    const tools = qs("floatingTools");
+    if(tools) tools.setAttribute("aria-hidden", "false");
+
+    // Buttons: pause/play all
+    const pauseBtn = qs("pauseAllBtn");
+    const playBtn = qs("playAllBtn");
+    if(pauseBtn){
+      pauseBtn.onclick = () => videos.forEach(v => { try{ v.pause(); }catch(e){} });
+    }
+    if(playBtn){
+      playBtn.onclick = () => videos.forEach(v => { try{ v.play().catch(()=>{}); }catch(e){} });
+    }
+
+    // Footer year
+    const year = qs("year");
+    if(year) year.textContent = String(new Date().getFullYear());
+  }
+
+  // Run after DOM ready (in case script is at end but still safe)
+  if(document.readyState === "loading"){
+    document.addEventListener("DOMContentLoaded", render);
+  } else {
+    render();
+  }
+})();
+</script>
+
+</body>
+</html>
